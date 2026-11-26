@@ -1,3 +1,4 @@
+
 import { useRouter } from "expo-router";
 import { useCallback, useContext } from "react";
 import { AuthContext } from "../context/AuthContext";
@@ -13,7 +14,6 @@ export const useApi = () => {
 
   const API_BASE_URL = "http://192.168.1.11:5000/api";
   const MAMAN = "http://192.168.1.74:5000/api";
- // const RENDER = `https://brico-8fih.onrender.com/api${url}`
 
   const apiFetch = useCallback(async (
     url: string,
@@ -28,17 +28,31 @@ export const useApi = () => {
     }
 
     try {
+      const isFormData = options.body instanceof FormData;
+
+      const headers = {
+        ...(isFormData
+          ? {}
+          : { "Content-Type": "application/json" }),
+        Authorization: `Bearer ${token}`,
+        ...options.headers,
+      };
+
+      const body =
+        options.body == null
+          ? undefined
+          : isFormData
+            ? options.body
+            : typeof options.body === "string"
+              ? options.body
+              : JSON.stringify(options.body);
+
       const res = await fetch(
         `https://brico-8fih.onrender.com/api${url}`,
         {
           ...options,
-          headers: {
-            ...(options.body instanceof FormData
-              ? {}
-              : { "Content-Type": "application/json" }),
-            Authorization: `Bearer ${token}`,
-            ...options.headers,
-          },
+          headers,
+          body,
         }
       );
 

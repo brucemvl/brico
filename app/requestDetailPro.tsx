@@ -92,6 +92,7 @@ type RequestType = {
   reviewByClient?: boolean;
   reviewByPro?: boolean;
   createdAt?: string;
+  views: number;
 
 };
 
@@ -109,6 +110,7 @@ export default function RequestDetailPro() {
     client: { _id: "", name: "" },
     status: "open",
     assignedPros: [],
+    views: ""
   });
 
   const [currentUserId, setCurrentUserId] = useState("");
@@ -589,6 +591,7 @@ const glowAnimatedProps = useAnimatedProps(() => {
                                 </Text>
                             </View>
                             </View>
+                            <Text style={{alignSelf: "flex-end", color: "#fff", fontFamily: "Montmed"}}>{request.views} vue{request.views > 1 && "s"}</Text>
               
             </LinearGradient>
           </RNAnimated.View>
@@ -1118,7 +1121,7 @@ heroBadges: {
 },
 
 heroBadge: {
-  backgroundColor: "rgba(255, 255, 255, 0.28)",
+  backgroundColor: "rgba(255, 255, 255, 0.32)",
   paddingHorizontal: 12,
   paddingVertical: 8,
   borderRadius: 20,

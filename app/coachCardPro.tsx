@@ -9,7 +9,6 @@ import {
     TouchableOpacity,
     View
 } from "react-native";
-import modifier from "../assets/icons/modifier.png";
 import ScoreRing from "./scoreRing";
 
 type CoachAction = {
@@ -212,22 +211,33 @@ const strength =
 
         >
 
-            <View style={{ flexDirection: "row", justifyContent: "space-between", alignItems: "center" }}>
-                <Text style={styles.header}>
-                    Bonjour {firstName}
-                </Text>
-                <Image source={{ uri: avatar }} style={{ width: 70, height: 70, borderRadius: 35, marginRight: 5 }} />
-                <TouchableOpacity
-                    onPress={() => router.push({ pathname: "/profilePro" })}
-                    style={styles.profileButton}
-                    accessible
-                    accessibilityRole="button"
-                    accessibilityLabel="Modifier profl"
-                    accessibilityHint={`Modifier mon profil`}
-                >
-                    <Image source={modifier} style={{ width: 20, height: 20 }} />
-                </TouchableOpacity>
-            </View>
+            <View style={styles.headerContainer}>
+  <View style={styles.headerTextContainer}>
+    <Text style={styles.headerSmall}>VOTRE ESPACE PROFESSIONNEL</Text>
+    <Text style={styles.header}>
+      Bonjour {firstName} 👋
+    </Text>
+    <Text style={styles.headerSubtitle}>
+      Voici votre bilan
+    </Text>
+  </View>
+
+  <View style={styles.avatarContainer}>
+    <Image
+      source={{ uri: avatar }}
+      style={styles.avatar}
+    />
+
+    <TouchableOpacity
+      onPress={() => router.push({ pathname: "/profilePro" })}
+      style={styles.profileButton}
+      accessibilityRole="button"
+      accessibilityLabel="Modifier mon profil"
+    >
+      <Text style={{fontFamily: "Mont", color: "#fff", fontSize: 12}}>Modifier profil</Text>
+    </TouchableOpacity>
+  </View>
+</View>
 
             {unreadMessagesCount > 0 && (
   <View
@@ -420,229 +430,261 @@ const strength =
 }
 
 const styles = StyleSheet.create({
+  container: {
+    width: "96%",
+    borderRadius: 28,
+    padding: 14,
+    backgroundColor: "#145447",
+    shadowColor: "#092f27",
+    shadowOpacity: 0.25,
+    shadowRadius: 16,
+    shadowOffset: { width: 0, height: 8 },
+    elevation: 9,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.16)",
+  },
 
-    container: {
-        width: "94%",
-        borderRadius: 30,
-        padding: 16,
-        shadowColor: "#000",
-        shadowOpacity: 0.15,
-        shadowRadius: 18,
-        shadowOffset: {
-            width: 0,
-            height: 8
-        },
-        elevation: 10,
-        
-    },
+  headerContainer: {
+    flexDirection: "row",
+    justifyContent: "space-between",
+    alignItems: "center",
+    marginBottom: 22,
+  },
 
-    header: {
-        color: "#fff",
-        fontFamily: "Montt",
-        fontSize: 20,
-        marginBottom: 22,
-        width: "70%",
-    },
+  headerTextContainer: {
+    flex: 1,
+  },
 
-    scoreRow: {
-        flexDirection: "row",
-        alignItems: "center",
-        marginBottom: 25,
-        gap: 10
-    },
+  headerSmall: {
+    color: "#a9d9cc",
+    fontFamily: "Mont",
+    fontSize: 10,
+    letterSpacing: 1.4,
+    marginBottom: 5,
+  },
 
-    score: {
-        color: "#fff",
-        fontFamily: "Montt",
-        fontSize: 30
-    },
+  header: {
+    color: "#fff",
+    fontFamily: "Montt",
+    fontSize: 22,
+  },
 
-    over100: {
-        color: "rgba(255,255,255,0.8)",
-        fontFamily: "Mont",
-        fontSize: 13
-    },
+  headerSubtitle: {
+    color: "rgba(255,255,255,0.7)",
+    fontFamily: "Mont",
+    fontSize: 12,
+    marginTop: 4,
+  },
 
-    level: {
-        color: "#E6FFF8",
-        fontFamily: "Montt",
-        fontSize: 15,
-        marginBottom: 4
-    },
+  avatarContainer: {
+    
+    gap: 4,
+    alignItems: "center"
+  },
 
-    title: {
-        color: "#fff",
-        fontFamily: "Montt",
-        fontSize: 18
-    },
+  avatar: {
+    width: 68,
+    height: 68,
+    borderRadius: 34,
+    borderWidth: 2,
+    borderColor: "#b5e6d7",
+  },
 
-    subtitle: {
-        color: "rgba(255,255,255,0.9)",
-        fontFamily: "Mont",
-        marginTop: 6,
-        lineHeight: 20
-    },
+  profileButton: {
+    paddingBlock: 4,
+    paddingInline: 6,
+    borderRadius: 14,
+    backgroundColor: "#ffffff37",
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: "#ffffff7f",
+  },
 
-    section: {
-        marginTop: 10
-    },
+  editIcon: {
+    width: 14,
+    height: 14,
+  },
 
-    sectionTitle: {
-        color: "#fff",
-        fontFamily: "Montt",
-        fontSize: 16,
-        marginBottom: 5,
-    },
+  scoreRow: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 15,
+    backgroundColor: "rgba(255,255,255,0.10)",
+    borderRadius: 22,
+    padding: 12,
+    marginBottom: 18,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.13)",
+  },
 
-    goodItem: {
-        color: "#E8FFF8",
-        fontFamily: "Mont",
-        fontSize: 14,
-        marginBottom: 8,
-        lineHeight: 22,
-    },
+  level: {
+    color: "#c5f5e5",
+    fontFamily: "Montt",
+    fontSize: 13,
+    marginTop: 5,
+    textAlign: "center",
+  },
 
-    badItem: {
+  title: {
+    color: "#fff",
+    fontFamily: "Montt",
+    fontSize: 18,
+    lineHeight: 24,
+  },
 
-        color: "#FFE6B0",
+  subtitle: {
+    color: "rgba(255,255,255,0.78)",
+    fontFamily: "Mont",
+    fontSize: 13,
+    marginTop: 6,
+    lineHeight: 19,
+  },
 
-        fontFamily: "Mont",
+  section: {
+    marginTop: 15,
+  },
 
-        marginBottom: 7,
+  sectionTitle: {
+    color: "#fff",
+    fontFamily: "Montt",
+    fontSize: 16,
+    marginBottom: 9,
+  },
 
-        fontSize: 14
+  tipCard: {
+    backgroundColor: "rgba(255,255,255,0.12)",
+    borderRadius: 18,
+    padding: 15,
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 13,
+    minHeight: 115,
+    borderWidth: 1,
+    borderColor: "rgba(255,255,255,0.17)",
+  },
 
-    },
+  tipIcon: {
+    fontSize: 30,
+    width: 43,
+    textAlign: "center",
+  },
 
-    button: {
-        backgroundColor: "#fff",
-        alignItems: "center",
-        justifyContent: "center",
-        borderRadius: 25,
-        height: 48,
-    },
+  tipTitle: {
+    color: "#fff",
+    fontFamily: "Montt",
+    fontSize: 15,
+    marginBottom: 5,
+  },
 
-    buttonText: {
-        color: "#1a5b4f",
-        fontFamily: "Montt",
-        fontSize: 15,
-    },
-    profileButton: { padding: 4, borderRadius: 50, backgroundColor: "#999999", position: "absolute", bottom: -4, right: 1, borderColor: "#f5f5f5", borderWidth: 1 },
+  tipDescription: {
+    color: "rgba(255,255,255,0.82)",
+    fontFamily: "Mont",
+    fontSize: 12,
+    lineHeight: 18,
+  },
 
-    tipCard: {
-        marginTop: 6,
-        backgroundColor: "rgba(255,255,255,0.12)",
-        borderRadius: 18,
-        padding: 16,
-        flexDirection: "row",
-        alignItems: "center",
-        gap: 14,
-        minHeight: 95,
-        borderWidth: 1,
-        borderColor: "rgba(255,255,255,0.15)",
-        height: 140
-    },
+  pagination: {
+    flexDirection: "row",
+    justifyContent: "center",
+    alignItems: "center",
+    marginTop: 12,
+    gap: 7,
+  },
 
-    tipIcon: {
-        fontSize: 34,
-        width: 48,
-        textAlign: "center",
-    },
+  dot: {
+    width: 7,
+    height: 7,
+    borderRadius: 4,
+    backgroundColor: "rgba(255,255,255,0.3)",
+  },
 
-    tipTitle: {
-        color: "#fff",
-        fontFamily: "Montt",
-        fontSize: 17,
-        marginBottom: 5,
-    },
+  activeDot: {
+    width: 20,
+    backgroundColor: "#fff",
+  },
 
-    tipDescription: {
-        color: "rgba(255,255,255,0.88)",
-        fontFamily: "Mont",
-        fontSize: 14,
-        lineHeight: 20,
-    },
-    pagination: {
-        flexDirection: "row",
-        justifyContent: "center",
-        alignItems: "center",
-        marginTop: 14,
-        gap: 8,
-    },
+  actionContainer: {
+    marginTop: 18,
+    minHeight: 52,
+    justifyContent: "center",
+  },
 
-    dot: {
-        width: 8,
-        height: 8,
-        borderRadius: 4,
-        backgroundColor: "rgba(255,255,255,0.2)",
-    },
-    activeDot: {
-        width: 18,
-        backgroundColor: "#fff",
-        transform: [{ scale: 1.1 }],
-    },
-    actionContainer: {
-    height: 66,
-    marginTop: 0,
-    justifyContent: "flex-end",
-},
-    buttonPlaceholder: {
-    height: 48,
+  button: {
+    backgroundColor: "#fff",
+    alignItems: "center",
+    justifyContent: "center",
+    borderRadius: 16,
+    height: 49,
+    shadowColor: "#000",
+    shadowOpacity: 0.12,
+    shadowRadius: 5,
+    elevation: 3,
+  },
+
+  buttonText: {
+    color: "#145447",
+    fontFamily: "Montt",
+    fontSize: 14,
+  },
+
+  buttonPlaceholder: {
+    height: 49,
     opacity: 0,
-},
-unreadMessagesBanner: {
-  flexDirection: "row",
-  alignItems: "center",
-  gap: 12,
-  backgroundColor: "#ffffff",
-  borderRadius: 18,
-  padding: 12,
-  marginBlock: 10,
-  borderWidth: 1,
-  borderColor: "#d8eee7",
+  },
 
-},
+  unreadMessagesBanner: {
+    flexDirection: "row",
+    alignItems: "center",
+    gap: 12,
+    backgroundColor: "#fff",
+    borderRadius: 17,
+    padding: 12,
+    marginBottom: 17,
+    borderWidth: 1,
+    borderColor: "#d8eee7",
+  },
 
-unreadMessagesIcon: {
-  width: 42,
-  height: 42,
-  borderRadius: 21,
-  backgroundColor: "#e3f5ef",
-  alignItems: "center",
-  justifyContent: "center",
-},
+  unreadMessagesIcon: {
+    width: 42,
+    height: 42,
+    borderRadius: 14,
+    backgroundColor: "#e3f5ef",
+    alignItems: "center",
+    justifyContent: "center",
+  },
 
-unreadMessagesIconText: {
-  color: "#1a5b4f",
-  fontSize: 23,
-},
+  unreadMessagesIconText: {
+    color: "#1a5b4f",
+    fontSize: 22,
+  },
 
-unreadMessagesTitle: {
-  fontFamily: "Montt",
-  fontSize: 15,
-  color: "#1a5b4f",
-},
+  unreadMessagesTitle: {
+    fontFamily: "Montt",
+    fontSize: 14,
+    color: "#145447",
+  },
 
-unreadMessagesSubtitle: {
-  fontFamily: "Mont",
-  fontSize: 12,
-  color: "#555",
-  marginTop: 3,
-},
+  unreadMessagesSubtitle: {
+    fontFamily: "Mont",
+    fontSize: 11,
+    color: "#64748b",
+    marginTop: 3,
+  },
 
-unreadMessagesCount: {
-  minWidth: 28,
-  height: 28,
-  paddingHorizontal: 7,
-  borderRadius: 14,
-  backgroundColor: "#d93030",
-  alignItems: "center",
-  justifyContent: "center",
-},
+  unreadMessagesCount: {
+    minWidth: 29,
+    height: 29,
+    paddingHorizontal: 8,
+    borderRadius: 15,
+    backgroundColor: "#e5484d",
+    alignItems: "center",
+    justifyContent: "center",
+  },
 
-unreadMessagesCountText: {
-  color: "#fff",
-  fontFamily: "Montt",
-  fontSize: 13,
-},
+  unreadMessagesCountText: {
+    color: "#fff",
+    fontFamily: "Montt",
+    fontSize: 13,
+  },
 });
