@@ -24,8 +24,10 @@ export default function Register() {
 
   const { login } = context;
 
-  const userRole = Array.isArray(role) ? role[0] : role;
-  const isPro = userRole === "pro";
+
+const userRole = Array.isArray(role) ? role[0] : role;
+
+const isPro = userRole === "pro";
 
   const [name, setName] = useState("");
   const [email, setEmail] = useState("");
@@ -67,6 +69,14 @@ export default function Register() {
       );
       return;
     }
+
+    if (!userRole || !["client", "pro"].includes(userRole)) {
+  Alert.alert(
+    "Erreur",
+    "Le type de compte est manquant. Veuillez recommencer l'inscription."
+  );
+  return;
+}
 
     setLoading(true);
 

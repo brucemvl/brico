@@ -45,7 +45,20 @@ export default function ForgotPassword() {
         }
       );
 
-      const data = await response.json();
+      const responseText = await response.text();
+
+console.log("STATUS :", response.status);
+console.log("RÉPONSE SERVEUR :", responseText);
+
+let data;
+
+try {
+  data = JSON.parse(responseText);
+} catch {
+  throw new Error(
+    "Le serveur a renvoyé une réponse HTML au lieu du JSON. Vérifie les routes backend et les logs Render."
+  );
+}
 
       if (!response.ok) {
         throw new Error(data.message || "Une erreur est survenue.");
