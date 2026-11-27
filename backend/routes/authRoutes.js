@@ -3,6 +3,24 @@ const bcrypt = require("bcryptjs");
 const jwt = require("jsonwebtoken");
 const User = require("../models/User");
 
+
+const {
+  forgotPassword,
+  resetPassword,
+} = require("../controllers/passwordController");
+
+const { rateLimit } = require("express-rate-limit");
+
+const passwordResetLimiter = rateLimit({
+  windowMs: 15 * 60 * 1000,
+  limit: 5,
+  standardHeaders: "draft-8",
+  legacyHeaders: false,
+  message: {
+    message: "Trop de tentatives. Veuillez réessayer dans 15 minutes.",
+  },
+});
+
 // ==========================
 // REGISTER
 // ==========================
@@ -17,8 +35,8 @@ router.post('/register', async (req, res) => {
       return res.status(400).json({ message: "Tous les champs sont obligatoires" });
     }
 
-    if (password.length < 6) {
-      return res.status(400).json({ message: "Mot de passe trop court (min 6 caractères)" });
+    if (password.length < 8) {
+      return res.status(400).json({ message: "Mot de passe trop court (min 8 caractères)" });
     }
 
     // Normaliser email
@@ -89,7 +107,9 @@ router.post('/login', async (req, res) => {
   try {
     const { email, password } = req.body;
 
-    const user = await User.findOne({ email });
+    const normalizedEmail = email.toLowerCase().trim();
+const user = await User.findOne({ email: normalizedEmail });
+
     if (!user) {
       return res.status(400).json({ message: 'Utilisateur non trouvé' });
     }
@@ -118,5 +138,18 @@ router.post('/login', async (req, res) => {
     res.status(500).json({ message: err.message });
   }
 });
+
+
+router.post(
+  "/forgot-password",
+  passwordResetLimiter,
+  forgotPassword
+);
+
+router.post(
+  "/reset-password",
+  passwordResetLimiter,
+  resetPassword
+);
 
 module.exports = router;

@@ -99,7 +99,7 @@ export default function Register() {
         token: data.token,
         role: data.role,
         userId: data.userId,
-        onboardingCompleted: false,
+        onboardingCompleted: data.onboardingCompleted ?? false
       });
 
       if (data.role === "pro") {

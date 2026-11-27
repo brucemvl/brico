@@ -27,6 +27,16 @@ const userSchema = new mongoose.Schema({
 
   role: { type: String, enum: ["client", "pro"], required: true },
 
+   // Réinitialisation du mot de passe
+  resetPasswordCodeHash: {
+    type: String,
+    default: null,
+  },
+  resetPasswordExpires: {
+    type: Date,
+    default: null,
+  },
+
   // 🔹 Infos PRO
   siret: {
     type: String,
