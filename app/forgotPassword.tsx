@@ -3,15 +3,16 @@ import { useState } from "react";
 import {
     ActivityIndicator,
     Alert,
+    Image,
     KeyboardAvoidingView,
     Platform,
     ScrollView,
     StyleSheet,
     Text,
     TextInput,
-    TouchableOpacity,
-    View,
+    TouchableOpacity
 } from "react-native";
+import logo from "../assets/briconnectICON.png";
 
 const API_URL = "https://brico-8fih.onrender.com/api";
 
@@ -104,9 +105,7 @@ try {
           <Text style={styles.backText}>‹ Retour</Text>
         </TouchableOpacity>
 
-        <View style={styles.logo}>
-          <Text style={styles.logoText}>B</Text>
-        </View>
+        <Image source={logo} style={{height: 100, width: 100, alignSelf: "center", borderRadius: 18}}/>
 
         <Text style={styles.title}>Mot de passe oublié ?</Text>
 
@@ -160,6 +159,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F8FAFC",
+    paddingTop: 20
   },
   content: {
     flexGrow: 1,
@@ -175,7 +175,7 @@ const styles = StyleSheet.create({
   backText: {
     color: "#0D9488",
     fontSize: 16,
-    fontWeight: "600",
+    fontFamily: "Montt",
   },
   logo: {
     width: 70,
@@ -194,7 +194,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 27,
-    fontWeight: "bold",
+    fontFamily: "Montt",
     color: "#172B3A",
     textAlign: "center",
     marginBottom: 12,
@@ -205,10 +205,11 @@ const styles = StyleSheet.create({
     textAlign: "center",
     lineHeight: 23,
     marginBottom: 35,
+    fontFamily: "Montmed"
   },
   label: {
     fontSize: 14,
-    fontWeight: "600",
+    fontFamily: "Montt",
     color: "#334155",
     marginBottom: 9,
   },
@@ -222,6 +223,7 @@ const styles = StyleSheet.create({
     fontSize: 15,
     marginBottom: 22,
     color: "#172B3A",
+    fontFamily: "Mont"
   },
   button: {
     height: 55,
@@ -236,7 +238,7 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "#FFFFFF",
     fontSize: 16,
-    fontWeight: "bold",
+    fontFamily: "Montt"
   },
   loginLink: {
     marginTop: 25,
@@ -244,7 +246,7 @@ const styles = StyleSheet.create({
   },
   loginText: {
     color: "#0D9488",
-    fontWeight: "600",
+    fontFamily: "Montt",
     fontSize: 15,
   },
 });
