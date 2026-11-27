@@ -1183,7 +1183,7 @@ const styles = StyleSheet.create({
     flexDirection: "row",
     alignItems: "center",
     paddingHorizontal: 24,
-    marginBottom: 18,
+    marginBottom: 16,
   },
 
   backButton: {
@@ -1247,7 +1247,7 @@ const styles = StyleSheet.create({
   scrollContent: {
     flexGrow: 1,
     paddingHorizontal: 24,
-    paddingTop: 28,
+    paddingTop: 22,
     paddingBottom: 35,
   },
 
@@ -1262,7 +1262,7 @@ const styles = StyleSheet.create({
     borderRadius: 18,
     alignItems: "center",
     justifyContent: "center",
-    marginBottom: 25,
+    marginBottom: 16,
   },
 
   stepEmoji: {
@@ -1278,7 +1278,7 @@ const styles = StyleSheet.create({
   },
 
   stepTitle: {
-    fontSize: 29,
+    fontSize: 28,
     lineHeight: 37,
     color: "#183E35",
     fontFamily: "Montt",
@@ -1290,7 +1290,7 @@ const styles = StyleSheet.create({
     lineHeight: 23,
     color: "#7B8982",
     fontFamily: "Mont",
-    marginBottom: 28,
+    marginBottom: 18,
   },
 
   fieldLabel: {
@@ -1575,7 +1575,7 @@ const styles = StyleSheet.create({
 
   // BOUTONS
   footer: {
-    marginTop: 30,
+    marginTop: 20,
   },
 
   primaryButton: {
@@ -1609,13 +1609,13 @@ const styles = StyleSheet.create({
 
   skipButton: {
     alignItems: "center",
-    padding: 12,
+    padding: 10,
   },
 
   skipButtonText: {
     color: "#819088",
     fontSize: 12,
-    fontFamily: "Mont",
+    fontFamily: "Montt",
   },
 
   // MODAL VILLES

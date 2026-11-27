@@ -9,8 +9,7 @@ import {
     StyleSheet,
     Text,
     TextInput,
-    TouchableOpacity,
-    View,
+    TouchableOpacity
 } from "react-native";
 
 const API_URL = "https://brico-8fih.onrender.com/api";
@@ -114,9 +113,7 @@ export default function ResetPassword() {
           <Text style={styles.backText}>‹ Retour</Text>
         </TouchableOpacity>
 
-        <View style={styles.logo}>
-          <Text style={styles.logoText}>B</Text>
-        </View>
+        
 
         <Text style={styles.title}>Nouveau mot de passe</Text>
 
@@ -199,6 +196,7 @@ const styles = StyleSheet.create({
   container: {
     flex: 1,
     backgroundColor: "#F8FAFC",
+    paddingTop: 20
   },
   content: {
     flexGrow: 1,
@@ -214,7 +212,7 @@ const styles = StyleSheet.create({
   backText: {
     color: "#0D9488",
     fontSize: 16,
-    fontWeight: "600",
+    fontFamily: "Montt",
   },
   logo: {
     width: 70,
@@ -233,7 +231,7 @@ const styles = StyleSheet.create({
   },
   title: {
     fontSize: 26,
-    fontWeight: "bold",
+    fontFamily: "Montt",
     color: "#172B3A",
     textAlign: "center",
     marginBottom: 12,
@@ -244,14 +242,15 @@ const styles = StyleSheet.create({
     textAlign: "center",
     lineHeight: 23,
     marginBottom: 30,
+    fontFamily: "Montmed"
   },
   email: {
     color: "#0D9488",
-    fontWeight: "bold",
+    fontFamily: "Montt"
   },
   label: {
     fontSize: 14,
-    fontWeight: "600",
+    fontFamily: "Montt",
     color: "#334155",
     marginBottom: 8,
   },
@@ -263,8 +262,9 @@ const styles = StyleSheet.create({
     backgroundColor: "#FFFFFF",
     paddingHorizontal: 16,
     fontSize: 15,
-    marginBottom: 19,
+    marginBottom: 16,
     color: "#172B3A",
+    fontFamily: "Mont"
   },
   button: {
     height: 55,
@@ -280,7 +280,7 @@ const styles = StyleSheet.create({
   buttonText: {
     color: "#FFFFFF",
     fontSize: 15,
-    fontWeight: "bold",
+    fontFamily: "Montt"
   },
   resendLink: {
     marginTop: 23,
@@ -288,6 +288,6 @@ const styles = StyleSheet.create({
   },
   resendText: {
     color: "#0D9488",
-    fontWeight: "600",
+    fontFamily: "Montt",
   },
 });

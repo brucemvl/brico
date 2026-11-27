@@ -127,9 +127,7 @@ export default function Login() {
             accessibilityLabel="Logo Briconnect"
           />
 
-          <Text style={styles.brandSubtitle}>
-            Donnons vie à vos projets
-          </Text>
+         
         </View>
 
         <View style={styles.card}>
@@ -287,12 +285,7 @@ const styles = StyleSheet.create({
     borderRadius: 18
   },
 
-  brandSubtitle: {
-    fontFamily: "Montmed",
-    color: "#7A9189",
-    fontSize: 13,
-    marginTop: 3,
-  },
+  
 
   card: {
     backgroundColor: "#FFFFFF",
@@ -309,10 +302,8 @@ const styles = StyleSheet.create({
   roleContainer: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#EDF7F3",
     padding: 14,
-    borderRadius: 17,
-    marginBottom: 23,
+    marginBottom: 20,
     gap: 12,
   },
 
