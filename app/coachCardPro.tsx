@@ -215,7 +215,7 @@ const strength =
   <View style={styles.headerTextContainer}>
     <Text style={styles.headerSmall}>VOTRE ESPACE PROFESSIONNEL</Text>
     <Text style={styles.header}>
-      Bonjour {firstName} 👋
+      Bonjour {firstName}
     </Text>
     <Text style={styles.headerSubtitle}>
       Voici votre bilan
@@ -298,11 +298,9 @@ const strength =
 
             {coach.strengths.length > 0 && (
 
-                <View style={styles.section}>
 
                     
 
-                    {coach.strengths.length > 0 && (
   <View style={styles.section}>
     <Text style={styles.sectionTitle}>
       Ce qui est déjà bien
@@ -344,10 +342,8 @@ const strength =
       ))}
     </View>
   </View>
-)}
-
-                </View>
-
+            
+    
             )}
 
             {coach.improvements.length > 0 && (
@@ -431,7 +427,7 @@ const strength =
 
 const styles = StyleSheet.create({
   container: {
-    width: "96%",
+    width: "100%",
     borderRadius: 28,
     padding: 14,
     backgroundColor: "#145447",
@@ -483,9 +479,9 @@ const styles = StyleSheet.create({
   },
 
   avatar: {
-    width: 68,
-    height: 68,
-    borderRadius: 34,
+    width: 70,
+    height: 70,
+    borderRadius: 35,
     borderWidth: 2,
     borderColor: "#b5e6d7",
   },
@@ -555,10 +551,10 @@ const styles = StyleSheet.create({
   tipCard: {
     backgroundColor: "rgba(255,255,255,0.12)",
     borderRadius: 18,
-    padding: 15,
+    padding: 12,
     flexDirection: "row",
     alignItems: "center",
-    gap: 13,
+    gap: 12,
     minHeight: 115,
     borderWidth: 1,
     borderColor: "rgba(255,255,255,0.17)",

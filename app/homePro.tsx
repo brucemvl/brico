@@ -532,7 +532,9 @@ const visibleRequests = filteredRequests.slice(0, visibleCount);
       <Image source={fond} style={styles.backgroundImage} />
   <Animated.View style={{opacity: headerOpacity,  flexDirection: "row", alignItems: "center", position: "relative", top: 30, paddingBottom: 15 }}>
     <Image source={logo} style={{height: 60, width: 60}}/>
-    <Text style={{ fontFamily: "Montt" , fontSize: 16}}>Accueil</Text></Animated.View>
+    <Text style={{ fontFamily: "Montt" , fontSize: 16}}>Accueil</Text>
+    </Animated.View>
+
 <Animated.View
   style={{
     position: "absolute",
@@ -601,7 +603,7 @@ const visibleRequests = filteredRequests.slice(0, visibleCount);
     alignItems: "center",
     marginBottom: 20,
     width: "100%",
-    paddingInline: 12,
+    paddingInline: 10,
     opacity: fadeOut,
     transform: [{ translateY }, { scale }],
   }}

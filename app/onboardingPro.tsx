@@ -1092,7 +1092,7 @@ const styles = StyleSheet.create({
     backgroundColor: "#ffffff",
     justifyContent: "center",
     alignItems: "center",
-    marginBottom: 25,
+    marginBottom: 20,
   },
 
   illustrationEmoji: {
@@ -1118,12 +1118,12 @@ const styles = StyleSheet.create({
   },
 
   welcomeTitle: {
-    fontSize: 32,
+    fontSize: 30,
     lineHeight: 40,
     color: "#173F36",
     fontFamily: "Montt",
     textAlign: "center",
-    marginBottom: 13,
+    marginBottom: 12,
   },
 
   welcomeSubtitle: {
@@ -1175,7 +1175,7 @@ const styles = StyleSheet.create({
     color: "#98A39D",
     fontSize: 11,
     fontFamily: "Mont",
-    marginTop: 15,
+    marginTop: 12,
   },
 
   // BARRE DE PROGRESSION
