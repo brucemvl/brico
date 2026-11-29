@@ -1034,7 +1034,7 @@ const images = item.images ?? [];
 }
 
 const styles = StyleSheet.create({
-  container: { paddingTop: 40, alignItems: "center", paddingBottom: 160},
+  container: { paddingTop: 46, alignItems: "center", paddingBottom: 160},
   backgroundImage: {
   position: "absolute",
   top: 0,

@@ -317,7 +317,7 @@ const styles = StyleSheet.create({
     flexGrow: 1,
     justifyContent: "center",
     paddingHorizontal: 22,
-    paddingVertical: 44,
+    paddingVertical: 55,
   },
 
   
@@ -358,9 +358,6 @@ const styles = StyleSheet.create({
   roleContainer: {
     flexDirection: "row",
     alignItems: "center",
-    backgroundColor: "#EDF7F3",
-    padding: 14,
-    borderRadius: 17,
     marginBottom: 18,
     gap: 12,
   },

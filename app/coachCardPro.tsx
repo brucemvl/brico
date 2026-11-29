@@ -461,8 +461,9 @@ const styles = StyleSheet.create({
 
   header: {
     color: "#fff",
-    fontFamily: "Montt",
-    fontSize: 22,
+    fontFamily: "Londrinak",
+    fontSize: 24,
+    letterSpacing: 0.5
   },
 
   headerSubtitle: {

@@ -302,7 +302,7 @@ const styles = StyleSheet.create({
   roleContainer: {
     flexDirection: "row",
     alignItems: "center",
-    padding: 14,
+    padding: 4,
     marginBottom: 20,
     gap: 12,
   },
