@@ -206,6 +206,38 @@ const reviewScale = useRef(new RNAnimated.Value(1)).current;
     markAsRead();
   }, [conversation?._id]);
 
+
+  const getDateKey = (dateString: string) => {
+  const date = new Date(dateString);
+
+  return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+};
+
+const formatMessageDate = (dateString: string) => {
+  const date = new Date(dateString);
+  const today = new Date();
+  const yesterday = new Date();
+
+  yesterday.setDate(today.getDate() - 1);
+
+  if (getDateKey(dateString) === getDateKey(today.toISOString())) {
+    return "Aujourd'hui";
+  }
+
+  if (getDateKey(dateString) === getDateKey(yesterday.toISOString())) {
+    return "Hier";
+  }
+
+  const sameYear = date.getFullYear() === today.getFullYear();
+
+  return date.toLocaleDateString("fr-FR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    ...(sameYear ? {} : { year: "numeric" }),
+  });
+};
+
   // Récupérer les coordonnées automatiquement après accord
   const isProViewing = conversation?.pro?._id === currentUserId;
 
@@ -978,88 +1010,101 @@ const missionCompleted = clientHasReviewed;
                 onContentSizeChange={() => scrollRef.current?.scrollToEnd({ animated: true })}
               >
                 {conversation.messages.map((msg, i) => {
-                  const isMe = msg.from._id === currentUserId;
-                  const otherUserId =
-                    conversation.client?._id === currentUserId
-                      ? conversation.pro?._id
-                      : conversation.client?._id;
+  const isMe = msg.from._id === currentUserId;
 
-                  const isRead = msg.readBy?.includes(otherUserId || "");
-                  return (
-                    <View
-                      key={i}
-                      style={[
-                        styles.messageRow,
-                        isMe ? styles.myRow : styles.otherRow
-                      ]}
-                    >
-                      
+  const otherUserId =
+    conversation.client?._id === currentUserId
+      ? conversation.pro?._id
+      : conversation.client?._id;
 
-                      <View
-                        style={[
-                          styles.messageBubble,
-                          isMe ? styles.myMessage : styles.otherMessage
-                        ]}
-                      >
-                        {!isMe && <Text style={styles.author}>{msg.from.name}</Text>}
+  const isRead = msg.readBy?.includes(otherUserId || "");
 
-                       {msg.content ? (
-    <Text style={styles.messageText}>
-      {msg.content}
-    </Text>
-  ) : null}
+  const currentDate = getDateKey(msg.createdAt);
 
-{msg.images && msg.images.length > 0 && 
-  <View style={styles.messageImagesContainer}>
-    {msg.images.map((image, imageIndex) => (
-      <TouchableOpacity
-        key={`${image.public_id || image.url}-${imageIndex}`}
-        activeOpacity={0.9}
-        onPress={() => {
-          // Optionnel : ouvrir l'image en grand
-        }}
+  const previousDate =
+    i > 0
+      ? getDateKey(conversation.messages[i - 1].createdAt)
+      : null;
+
+  const showDate = currentDate !== previousDate;
+
+  return (
+    <View key={msg.tempId || `${msg.createdAt}-${i}`}>
+
+      {/* Séparateur de date */}
+      {showDate && (
+        <View style={styles.dateSeparator}>
+          <Text style={styles.dateSeparatorText}>
+            {formatMessageDate(msg.createdAt)}
+          </Text>
+        </View>
+      )}
+
+      {/* Message */}
+      <View
+        style={[
+          styles.messageRow,
+          isMe ? styles.myRow : styles.otherRow,
+        ]}
       >
-        <Image
-          source={{ uri: image.url }}
-          style={styles.messageImage}
-          resizeMode="cover"
-        />
-      </TouchableOpacity>
-    ))}
-  </View>
-}
+        <View
+          style={[
+            styles.messageBubble,
+            isMe ? styles.myMessage : styles.otherMessage,
+          ]}
+        >
+          {!isMe && (
+            <Text style={styles.author}>{msg.from.name}</Text>
+          )}
 
-<View style={styles.messageFooter}>
-                          <Text style={styles.time}>
-                            {new Date(msg.createdAt).toLocaleTimeString([], {
-                              hour: "2-digit",
-                              minute: "2-digit"
-                            })}
-                          </Text>
-{isMe && (
-                        msg.sending ? (
-                          <Text
-                            style={[
-                              styles.readStatus,
-                              {
-                                color: "#999",
-                              },
-                            ]}
-                          >
-                            ⏳ Envoi...
-                          </Text>
-                        ) : (
-                          <Text style={styles.readStatus}>
-                            {isRead ? "✓✓ lu" : "✓"}
-                          </Text>
-                        )
-                      )}
-                          
-                        </View>
-                      </View>
-                    </View>
-                  );
-                })}
+          {msg.content ? (
+            <Text style={styles.messageText}>
+              {msg.content}
+            </Text>
+          ) : null}
+
+          {msg.images && msg.images.length > 0 && (
+            <View style={styles.messageImagesContainer}>
+              {msg.images.map((image, imageIndex) => (
+                <TouchableOpacity
+                  key={`${image.public_id || image.url}-${imageIndex}`}
+                  activeOpacity={0.9}
+                >
+                  <Image
+                    source={{ uri: image.url }}
+                    style={styles.messageImage}
+                    resizeMode="cover"
+                  />
+                </TouchableOpacity>
+              ))}
+            </View>
+          )}
+
+          <View style={styles.messageFooter}>
+            <Text style={styles.time}>
+              {new Date(msg.createdAt).toLocaleTimeString("fr-FR", {
+                hour: "2-digit",
+                minute: "2-digit",
+              })}
+            </Text>
+
+            {isMe && (
+              msg.sending ? (
+                <Text style={[styles.readStatus, { color: "#999" }]}>
+                  ⏳ Envoi...
+                </Text>
+              ) : (
+                <Text style={styles.readStatus}>
+                  {isRead ? "✓✓ lu" : "✓"}
+                </Text>
+              )
+            )}
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+})}
               </ScrollView>
             </LinearGradient>
           }
@@ -1442,5 +1487,22 @@ messageImage: {
   width: 180,
   height: 180,
   borderRadius: 12,
+},
+dateSeparator: {
+  alignSelf: "center",
+  backgroundColor: "rgba(255,255,255,0.92)",
+  paddingHorizontal: 16,
+  paddingVertical: 7,
+  borderRadius: 20,
+  marginTop: 16,
+  marginBottom: 14,
+  elevation: 2,
+},
+
+dateSeparatorText: {
+  fontFamily: "Montmed",
+  fontSize: 11,
+  color: "#1a5b4f",
+  textTransform: "capitalize",
 }
 });

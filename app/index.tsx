@@ -124,10 +124,7 @@ export default function Welcome() {
           />
         </View>
 
-        {/* Texte d'accueil */}
-        <Text style={styles.title}>
-          Bienvenue sur Briconnect
-        </Text>
+       
 
         <Text style={styles.subtitle}>
           Trouvez le bon professionnel{"\n"}
@@ -250,20 +247,14 @@ const styles = StyleSheet.create({
     borderRadius: 73,
   },
 
-  title: {
-    color: "#FFFFFF",
-    fontSize: 28,
-    fontFamily: "Montt",
-    textAlign: "center",
-    marginBottom: 12,
-  },
+
 
   subtitle: {
-    color: "rgba(255,255,255,0.82)",
+    color: "rgba(255, 255, 255, 0.88)",
     textAlign: "center",
-    fontSize: 19,
+    fontSize: 16,
     lineHeight: 29,
-    fontFamily: "Londrina",
+    fontFamily: "Montmed",
     marginBottom: 38,
   },
 
