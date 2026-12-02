@@ -213,6 +213,36 @@ const panGesture = Gesture.Pan()
   return date.toLocaleDateString("fr-FR");
 };
 
+
+const getDateKey = (date: Date) => {
+  return `${date.getFullYear()}-${date.getMonth()}-${date.getDate()}`;
+};
+
+const formatMessageDate = (dateString: string) => {
+  const date = new Date(dateString);
+
+  const today = new Date();
+  const yesterday = new Date();
+  yesterday.setDate(yesterday.getDate() - 1);
+
+  if (getDateKey(date) === getDateKey(today)) {
+    return "Aujourd'hui";
+  }
+
+  if (getDateKey(date) === getDateKey(yesterday)) {
+    return "Hier";
+  }
+
+  const sameYear = date.getFullYear() === today.getFullYear();
+
+  return date.toLocaleDateString("fr-FR", {
+    weekday: "long",
+    day: "numeric",
+    month: "long",
+    ...(sameYear ? {} : { year: "numeric" }),
+  });
+};
+
   const scrollY = new RNAnimated.Value(0);
 
   const headerOpacity = scrollY.interpolate({
@@ -810,83 +840,123 @@ const glowAnimatedProps = useAnimatedProps(() => {
           <Text style={styles.chatTitle} accessibilityRole="header">Conversation avec {request.client.name}</Text>
           <LinearGradient colors={["#cecece", "#8a8a8a"]} style={{ padding: messages.length <= 0 ? 0 : 5, borderRadius: 20 }}>
             {messages.map((msg, i) => {
-              const isMe = msg.from._id === currentUserId;
-              let status = "";
-              if (isMe) {
-                if (msg.readBy.length === 1) status = "✓ envoyé";
-                if (msg.readBy.length >= 2) status = "✓✓ lu";
-              }
-              const msgTime = new Date(msg.createdAt).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
-              return (
-                <View
-                  key={i}
-                  style={[styles.messageRow, isMe ? styles.myMessageRow : styles.otherMessageRow]}
-                  accessible
-                  accessibilityLabel={`${isMe ? "Vous" : msg.from.name}, ${msg.content}, à ${msgTime}${isMe ? `, ${status}` : ""}`} >
-                  {!isMe && request.client?.profileImage && (
-                    <Image source={{ uri: request.client?.profileImage?.url }} style={styles.avatar} />
-                  )}
-                  <View style={[styles.messageBubble, isMe ? styles.myMessage : styles.otherMessage]}>
-                    {!isMe && (
-  <Text style={styles.author}>
-    {msg.from.name}
-  </Text>
-)}
+  const isMe = msg.from._id === currentUserId;
 
-{msg.content ? (
-  <Text style={styles.messageText}>
-    {msg.content}
-  </Text>
-) : null}
+  let status = "";
 
-{msg.images && msg.images.length > 0 && (
-  <View style={styles.messageImagesContainer}>
-    {msg.images.map((image, imageIndex) => (
-      <Pressable
-        key={`${image.public_id || image.url}-${imageIndex}`}
-        onPress={() => openImageModal(msg.images ?? [], imageIndex)}
+  if (isMe) {
+    if (msg.readBy.length === 1) status = "✓ envoyé";
+    if (msg.readBy.length >= 2) status = "✓✓ lu";
+  }
+
+  const msgTime = new Date(msg.createdAt).toLocaleTimeString("fr-FR", {
+    hour: "2-digit",
+    minute: "2-digit",
+  });
+
+  const currentDate = getDateKey(new Date(msg.createdAt));
+
+  const previousDate =
+    i > 0
+      ? getDateKey(new Date(messages[i - 1].createdAt))
+      : null;
+
+  const showDate = currentDate !== previousDate;
+
+  return (
+    <View key={msg.tempId || `${msg.createdAt}-${i}`}>
+      {showDate && (
+        <View style={styles.dateSeparator}>
+          <Text style={styles.dateSeparatorText}>
+            {formatMessageDate(msg.createdAt)}
+          </Text>
+        </View>
+      )}
+
+      <View
+        style={[
+          styles.messageRow,
+          isMe ? styles.myMessageRow : styles.otherMessageRow,
+        ]}
+        accessible
+        accessibilityLabel={`${isMe ? "Vous" : msg.from.name}, ${msg.content}, à ${msgTime}${isMe ? `, ${status}` : ""}`}
       >
-        <Image
-          source={{ uri: image.url }}
-          style={styles.messageImage}
-          resizeMode="cover"
-        />
-      </Pressable>
-    ))}
-  </View>
-)}
+        {!isMe && request.client?.profileImage && (
+          <Image
+            source={{ uri: request.client?.profileImage?.url }}
+            style={styles.avatar}
+          />
+        )}
 
-<View style={styles.messageMeta}>
-    <Text style={styles.time}>{msgTime}</Text>
-
-    {msg.sending ? (
-        <Text
-            style={{
-                marginLeft: 6,
-                color: "#999",
-                fontSize: 10,
-                fontFamily: "Londrina",
-            }}
+        <View
+          style={[
+            styles.messageBubble,
+            isMe ? styles.myMessage : styles.otherMessage,
+          ]}
         >
-            ⏳ Envoi...
-        </Text>
-    ) : (
-        isMe && (
-            <Text
-                style={[
+          {!isMe && (
+            <Text style={styles.author}>
+              {msg.from.name}
+            </Text>
+          )}
+
+          {msg.content ? (
+            <Text style={styles.messageText}>
+              {msg.content}
+            </Text>
+          ) : null}
+
+          {msg.images && msg.images.length > 0 && (
+            <View style={styles.messageImagesContainer}>
+              {msg.images.map((image, imageIndex) => (
+                <Pressable
+                  key={`${image.public_id || image.url}-${imageIndex}`}
+                  onPress={() =>
+                    openImageModal(msg.images ?? [], imageIndex)
+                  }
+                >
+                  <Image
+                    source={{ uri: image.url }}
+                    style={styles.messageImage}
+                    resizeMode="cover"
+                  />
+                </Pressable>
+              ))}
+            </View>
+          )}
+
+          <View style={styles.messageMeta}>
+            <Text style={styles.time}>{msgTime}</Text>
+
+            {msg.sending ? (
+              <Text
+                style={{
+                  marginLeft: 6,
+                  color: "#999",
+                  fontSize: 10,
+                  fontFamily: "Londrina",
+                }}
+              >
+                ⏳ Envoi...
+              </Text>
+            ) : (
+              isMe && (
+                <Text
+                  style={[
                     styles.readStatus,
                     msg.readBy.length >= 2 && { color: "#0b87da" },
-                ]}
-            >
-                {status}
-            </Text>
-        )
-    )}
-</View>
-                  </View>
-                </View>
-              );
-            })}
+                  ]}
+                >
+                  {status}
+                </Text>
+              )
+            )}
+          </View>
+        </View>
+      </View>
+    </View>
+  );
+})}
           </LinearGradient>
 
           <View style={styles.inputContainer}>
@@ -1117,7 +1187,7 @@ heroBadges: {
   flexDirection: "row",
   flexWrap: "wrap",
   gap: 8,
-  marginTop: 18,
+  marginBlock: 18,
 },
 
 heroBadge: {
@@ -1297,5 +1367,22 @@ messageImage: {
   width: 180,
   height: 180,
   borderRadius: 14,
+},
+dateSeparator: {
+  alignSelf: "center",
+  backgroundColor: "rgba(255,255,255,0.92)",
+  paddingHorizontal: 16,
+  paddingVertical: 7,
+  borderRadius: 20,
+  marginTop: 16,
+  marginBottom: 14,
+  elevation: 2,
+},
+
+dateSeparatorText: {
+  fontFamily: "Montmed",
+  fontSize: 11,
+  color: "#1a5b4f",
+  textTransform: "capitalize",
 },
 });

@@ -431,6 +431,7 @@ const requestId = conv.request.toString();
         unreadType,
         createdAt: r.createdAt,
         images: r.images || [],
+        bumpedAt: r.bumpedAt || r.createdAt,
         assignedPros:
           r.assignedPros?.map((ap) => ({
             pro: ap.pro.toString(),
@@ -787,6 +788,8 @@ router.put("/:id", auth, async (req, res) => {
     parseLocationCoordinates(locationCoordinates);
 }
 
+request.bumpedAt = new Date();
+
     await request.save();
 
     res.json(request);
@@ -831,6 +834,9 @@ router.post("/:id/images", auth, upload.uploadImages, async (req, res) => {
   });
 
 }
+
+// Une nouvelle photo fait remonter l'annonce
+request.bumpedAt = new Date();
 
     await request.save();
 

@@ -59,6 +59,11 @@ views: {
   default: 0
 },
 
+bumpedAt: {
+  type: Date,
+  default: Date.now,
+},
+
 viewedBy: [{
   type: mongoose.Schema.Types.ObjectId,
   ref: "User"

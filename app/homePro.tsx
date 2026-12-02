@@ -45,6 +45,7 @@ type RequestType = {
   hasUnread?: boolean;
   unreadType?: "message" | "deal" | "update" | "review";
   images?: { url: string }[];
+  bumpedAt?: string;
 assignedPros?: {
   pro: string;
   status: "active" | "cancelled" | "completed";
@@ -474,11 +475,18 @@ const filteredRequests = (() => {
       : baseFiltered.filter(r => r.category === activeFilter);
 
   // 🔥 TRI PAR DATE (plus récent en haut)
-  return finalFiltered.sort((a, b) => {
-    const dateA = new Date(a.createdAt || 0).getTime();
-    const dateB = new Date(b.createdAt || 0).getTime();
-    return dateB - dateA;
-  });
+  // 🔥 TRI PAR DERNIÈRE MODIFICATION OU AJOUT DE PHOTO
+return finalFiltered.sort((a, b) => {
+  const dateA = new Date(
+    a.bumpedAt || a.createdAt || 0
+  ).getTime();
+
+  const dateB = new Date(
+    b.bumpedAt || b.createdAt || 0
+  ).getTime();
+
+  return dateB - dateA;
+});
 })();
 
 const visibleRequests = filteredRequests.slice(0, visibleCount);
