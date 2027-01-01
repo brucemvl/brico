@@ -9,16 +9,77 @@ const Notification = require("../models/Notification");
 const {createNotification} = require("../services/notificationService")
 
 
+// Détecte les coordonnées dans un texte
 const containsContactInfo = (text) => {
   if (!text) return false;
 
+  const normalized = text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
+
+  // Emails classiques et certaines écritures détournées
   const emailRegex =
-    /\b[A-Z0-9._%+-]+(@|\(at\)|\[at\]|\sat\s)[A-Z0-9.-]+(\.|\(dot\)|\[dot\]|\sdot\s)[A-Z]{2,}\b/i;
+    /\b[a-z0-9._%+-]+\s*(?:@|\(at\)|\[at\]|\sat\s)\s*[a-z0-9.-]+\s*(?:\.|\(dot\)|\[dot\]|\sdot\s)\s*[a-z]{2,}\b/i;
 
+  // Téléphones écrits normalement avec des espaces, tirets ou points
   const phoneRegex =
-    /(\+?\d{1,3}[\s.-]?)?(\(?\d{1,3}\)?[\s.-]?)?(\d[\s.-]?){6,}/;
+    /(?:\+33|0033|0)[\s().-]*[1-9](?:[\s().-]*\d){7,8}\b/;
 
-  return emailRegex.test(text) || phoneRegex.test(text);
+  // Téléphones écrits avec des séparateurs inhabituels
+  const digitsOnly = normalized.replace(/\D/g, "");
+
+  const compactPhoneRegex =
+    /(?:33|0)[1-9]\d{7,8}/;
+
+  return (
+    emailRegex.test(normalized) ||
+    phoneRegex.test(normalized) ||
+    compactPhoneRegex.test(digitsOnly)
+  );
+};
+
+
+// Détecte aussi les coordonnées réparties sur plusieurs messages
+const containsContactInfoInConversation = (
+  content,
+  messages,
+  senderId
+) => {
+  const now = Date.now();
+  const recentContents = [];
+
+  // On regarde les 5 derniers messages, en remontant depuis le dernier.
+  for (const message of [...(messages || [])].reverse()) {
+    const messageSenderId = message.from?._id
+      ? message.from._id.toString()
+      : message.from?.toString();
+
+    // On s'arrête dès qu'un autre participant a parlé.
+    if (messageSenderId !== senderId.toString()) {
+      break;
+    }
+
+    const messageDate = new Date(message.createdAt).getTime();
+
+    // On ne prend que les messages envoyés dans les 2 dernières minutes.
+    if (!messageDate || now - messageDate > 2 * 60 * 1000) {
+      break;
+    }
+
+    recentContents.push(message.content || "");
+
+    if (recentContents.length >= 5) {
+      break;
+    }
+  }
+
+  // On ajoute le message qui est en train d'être envoyé.
+  recentContents.push(content || "");
+
+  const combinedText = recentContents.reverse().join(" ");
+
+  return containsContactInfo(combinedText);
 };
 
 // =======================
@@ -122,7 +183,14 @@ router.post("/direct", auth, async (req, res) => {
       (conversation.dealProposedByPro && conversation.dealAcceptedByClient) ||
       (conversation.dealProposedByClient && conversation.dealAcceptedByPro);
 
-    if (containsContactInfo(content) && !dealAccepted) {
+    if (
+  containsContactInfoInConversation(
+    content,
+    conversation.messages,
+    req.user.id
+  ) &&
+  !dealAccepted
+) {
       return res.status(403).json({
         error: "Les coordonnées sont bloquées tant que l'accord n'est pas validé."
       });
@@ -289,7 +357,14 @@ if (conversation.request) {
   (conversation.dealProposedByPro && conversation.dealAcceptedByClient) ||
   (conversation.dealProposedByClient && conversation.dealAcceptedByPro);
 
-if (containsContactInfo(content) && !dealAccepted) {
+  if (
+  containsContactInfoInConversation(
+    content,
+    conversation.messages,
+    req.user.id
+  ) &&
+  !dealAccepted
+) {
   return res.status(403).json({
     error: "Les coordonnées sont bloquées tant que l'accord n'est pas validé."
   });
