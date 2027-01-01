@@ -829,9 +829,10 @@ avatarPressable: {
   },
 
   text: {
-    fontSize: 16,
+    fontSize: 17,
     color: "#4e4e4e",
-    fontFamily: "Londrina"
+    fontFamily: "Londrina",
+    lineHeight: 22
   },
 
   
@@ -909,14 +910,15 @@ skillText: {
     flexWrap: "wrap",
     justifyContent: "center",
     backgroundColor: "#1a5b4f",
-    gap: 8,
-    padding: 12,
+    gap: 10,
+    paddingInline: 10,
+    paddingBlock: 18,
     borderRadius: 20
   },
 
   portfolioImage: {
-    width: 100,
-    height: 100,
+    width: 105,
+    height: 105,
     borderRadius: 12,
     borderColor: "#f3f3f3",
     borderWidth: 2
@@ -981,7 +983,7 @@ reviewPhoto: {
   borderRadius: 8
 },
 map:{
-height:200,
+height:220,
 borderRadius:20,
 marginTop:10,
 borderWidth: 1,

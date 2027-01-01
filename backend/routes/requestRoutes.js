@@ -573,7 +573,6 @@ if (isPro && !alreadyViewed) {
 // 🔹 POST création d’une demande (client)
 // =======================
 router.post("/", auth, upload.uploadImages, async (req, res) => {
-
   const startedAt = Date.now();
 
   console.log("🟢 REQUEST_CREATE_START", {
@@ -583,16 +582,9 @@ router.post("/", auth, upload.uploadImages, async (req, res) => {
   });
 
   try {
-
     if (!req.user || req.user.role !== "client") {
-
-      console.log("🔴 REQUEST_CREATE_FORBIDDEN", {
-        userId: req.user?.id,
-        role: req.user?.role,
-      });
-
       return res.status(403).json({
-        error: "Seulement clients"
+        error: "Seulement clients",
       });
     }
 
@@ -601,8 +593,6 @@ router.post("/", auth, upload.uploadImages, async (req, res) => {
       title: req.body?.title,
       category: req.body?.category,
       location: req.body?.location,
-      budget: req.body?.budget,
-      descriptionLength: req.body?.description?.length || 0,
       filesCount: req.files?.length || 0,
     });
 
@@ -612,10 +602,8 @@ router.post("/", auth, upload.uploadImages, async (req, res) => {
       category,
       location,
       budget,
-      locationCoordinates
+      locationCoordinates,
     } = req.body;
-
-    console.log("💾 REQUEST_BUILD_OBJECT");
 
     const newRequest = new Request({
       client: req.user.id,
@@ -629,26 +617,15 @@ router.post("/", auth, upload.uploadImages, async (req, res) => {
       offers: [],
       messages: [],
       clientValidated: false,
-      proValidated: false
-    });
-
-    console.log("📸 REQUEST_FILES", {
-      count: req.files?.length || 0,
+      proValidated: false,
+      bumpedAt: new Date(),
     });
 
     if (req.files?.length) {
-
       for (const file of req.files) {
-
-        console.log("📸 REQUEST_FILE", {
-          path: file.path,
-          filename: file.filename,
-          mimetype: file.mimetype,
-        });
-
         newRequest.images.push({
           url: file.path,
-          public_id: file.filename
+          public_id: file.filename,
         });
       }
     }
@@ -659,84 +636,76 @@ router.post("/", auth, upload.uploadImages, async (req, res) => {
 
     console.log("✅ REQUEST_MONGO_SAVE_SUCCESS", {
       requestId: newRequest._id.toString(),
-      userId: req.user.id,
       durationMs: Date.now() - startedAt,
     });
 
-    // Notifications
+    // On prépare la réponse immédiatement.
+    const responseData = newRequest.toObject();
 
-    try {
+    // On lance les notifications en arrière-plan.
+    // Elles ne bloquent plus la réponse envoyée au client.
+    setImmediate(async () => {
+      try {
+        console.log("🔔 REQUEST_BACKGROUND_NOTIFICATIONS_START", {
+          requestId: newRequest._id.toString(),
+          category,
+        });
 
-      console.log("🔔 REQUEST_FIND_PROS", {
-        category,
-      });
+        const pros = await User.find(
+          category === "Divers"
+            ? {
+                role: "pro",
+                expoPushToken: { $exists: true, $ne: "" },
+              }
+            : {
+                role: "pro",
+                skills: category,
+                expoPushToken: { $exists: true, $ne: "" },
+              }
+        ).select("_id expoPushToken");
 
-      const pros = await User.find(
-  category === "Divers"
-    ? {
-        role: "pro",
-        expoPushToken: {
-          $exists: true,
-          $ne: ""
+        console.log("🔔 REQUEST_PROS_FOUND", {
+          requestId: newRequest._id.toString(),
+          count: pros.length,
+        });
+
+        // Les notifications sont traitées après la réponse HTTP.
+        for (const pro of pros) {
+          try {
+            await createNotification({
+              userId: pro._id,
+              type: "request",
+              requestId: newRequest._id,
+            });
+          } catch (notificationError) {
+            console.error("⚠️ REQUEST_NOTIFICATION_ERROR", {
+              requestId: newRequest._id.toString(),
+              proId: pro._id.toString(),
+              message: notificationError.message,
+            });
+          }
         }
+
+        console.log("✅ REQUEST_BACKGROUND_NOTIFICATIONS_FINISHED", {
+          requestId: newRequest._id.toString(),
+        });
+      } catch (notificationError) {
+        console.error("⚠️ REQUEST_NOTIFICATION_SYSTEM_ERROR", {
+          requestId: newRequest._id.toString(),
+          message: notificationError.message,
+          stack: notificationError.stack,
+        });
       }
-    : {
-        role: "pro",
-        skills: category,
-        expoPushToken: {
-          $exists: true,
-          $ne: ""
-        }
-      }
-).select("_id expoPushToken");
+    });
 
-      console.log("🔔 REQUEST_PROS_FOUND", {
-        requestId: newRequest._id.toString(),
-        count: pros.length,
-      });
-
-      for (const pro of pros) {
-
-        try {
-
-          await createNotification({
-            userId: pro._id,
-            type: "request",
-            requestId: newRequest._id
-          });
-
-        } catch (notificationError) {
-
-          console.error("⚠️ REQUEST_NOTIFICATION_ERROR", {
-            requestId: newRequest._id.toString(),
-            proId: pro._id.toString(),
-            message: notificationError.message,
-            stack: notificationError.stack,
-          });
-
-        }
-      }
-
-    } catch (notificationError) {
-
-      console.error("⚠️ REQUEST_NOTIFICATION_SYSTEM_ERROR", {
-        requestId: newRequest._id.toString(),
-        message: notificationError.message,
-        stack: notificationError.stack,
-      });
-
-    }
-
-    console.log("🚀 REQUEST_CREATE_SUCCESS", {
+    console.log("🚀 REQUEST_CREATE_RESPONSE", {
       requestId: newRequest._id.toString(),
-      userId: req.user.id,
       durationMs: Date.now() - startedAt,
     });
 
-    return res.status(201).json(newRequest);
+    return res.status(201).json(responseData);
 
   } catch (err) {
-
     console.error("💥 REQUEST_CREATE_ERROR", {
       userId: req.user?.id,
       message: err.message,
@@ -744,15 +713,17 @@ router.post("/", auth, upload.uploadImages, async (req, res) => {
       durationMs: Date.now() - startedAt,
     });
 
-    if (err.message === "Coordonnées géographiques invalides" ||
-    err instanceof SyntaxError) {
-  return res.status(400).json({
-    error: "Coordonnées géographiques invalides",
-  });
-}
+    if (
+      err.message === "Coordonnées géographiques invalides" ||
+      err instanceof SyntaxError
+    ) {
+      return res.status(400).json({
+        error: "Coordonnées géographiques invalides",
+      });
+    }
 
     return res.status(500).json({
-      error: "Erreur serveur"
+      error: "Erreur serveur",
     });
   }
 });

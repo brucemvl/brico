@@ -392,10 +392,11 @@ const styles = StyleSheet.create({
 
     header: {
         color: "#fff",
-        fontFamily: "Montt",
-        fontSize: 20,
+        fontFamily: "Londrinak",
+        fontSize: 24,
         marginBottom: 22,
         width: "70%",
+        letterSpacing: 0.5
     },
 
     scoreRow: {

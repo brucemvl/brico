@@ -246,7 +246,7 @@ export default function RequestDetailClient() {
                                                 </View>
                                                 </View>
 
-                                        <Text style={{fontFamily: "Mont", color: "#fff", alignSelf: "flex-end"}}>{request?.views ?? 0} {request?.views === 1 ? "vue" : "vues"}</Text>
+                                        <Text style={{fontFamily: "Montmed", color: "#fff", alignSelf: "flex-end"}}>{request?.views ?? 0} {request?.views === 1 ? "vue" : "vues"}</Text>
 
                     
                     
@@ -403,6 +403,8 @@ paddingBottom: 140,
  width: 50,
   height: 50,
   borderRadius: 25,
+  borderColor: "#fff",
+  borderWidth: 1
  },
   conversationCard: { flexDirection: "row", alignItems: "center", gap: 10, paddingInline: 12, paddingBlock: 16, borderWidth: 2, borderColor: "#1a5b4f60", borderRadius: 30, borderBottomLeftRadius: 4, marginTop: 10, backgroundColor: "#2b927f", width: "90%" },
   unreadBadge: { backgroundColor: "red", borderRadius: 10, width: 20, height: 20, justifyContent: "center", alignItems: "center", marginLeft: 8 },
